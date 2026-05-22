@@ -20,10 +20,10 @@
         }
 
         * { margin:0; padding:0; box-sizing:border-box; }
-        
-        body { 
+
+        body {
             background: var(--bg);
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, rgba(4, 120, 87, 0.4) 0px, transparent 50%),
                 radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
             font-family: 'Inter', sans-serif;
@@ -62,10 +62,10 @@
             line-height: 1;
             margin-bottom: 5px;
         }
-        .ducat-logo span { 
-            font-size: 0.8rem; 
-            color: #fbbf24; 
-            letter-spacing: 4px; 
+        .ducat-logo span {
+            font-size: 0.8rem;
+            color: #fbbf24;
+            letter-spacing: 4px;
             text-transform: uppercase;
             font-weight: 800;
             margin-top: 4px;
@@ -117,8 +117,8 @@
             transition: all 0.3s ease;
             background: #f8fafc;
         }
-        .input-control:focus { 
-            border-color: var(--primary); 
+        .input-control:focus {
+            border-color: var(--primary);
             background: #fff;
             box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.05);
         }
@@ -172,10 +172,10 @@
 
         <form method="POST" class="form-section">
             {% csrf_token %}
-            
+
             <div class="form-group">
                 <label>Student ID <span>*</span></label>
-                <input type="number" name="student_id" id="id_student_id" class="input-control" placeholder="Enter Registration ID" required>
+                <input type="text" name="student_id" id="id_student_id" class="input-control" placeholder="Enter Registration ID (e.g. 123/24)" required>
                 <div id="id_status_msg" style="font-size: 0.75rem; margin-top: 5px; font-weight: 700;"></div>
             </div>
 
@@ -193,7 +193,7 @@
             <div class="grid-row">
                 <div class="form-group">
                     <label>Contact Phone</label>
-                    <input type="text" name="phone" id="id_phone" class="input-control" placeholder="+91 XXXX-XXXXXX">
+                    <input type="text" name="phone" id="id_phone" class="input-control" placeholder="9876543210" maxlength="10" minlength="10" pattern="\d{10}" title="Please enter exactly 10 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)">
                 </div>
             </div>
 
@@ -233,18 +233,27 @@
             </div>
 
             <input type="hidden" name="batch_timing" id="id_batch_timing">
-            <input type="hidden" name="batch_mode" id="id_batch_mode">
+            <input type="hidden" name="batch_name" id="id_batch_name">
 
-            <div class="form-group">
-                <label>Training Phase <span>*</span></label>
-                <input type="text" class="input-control" readonly style="background: #f1f5f9; cursor: not-allowed; color: #1e293b; font-weight: 600;" value="P-4 (Advanced)">
-                <input type="hidden" name="phase" value="P-4" id="phase_select">
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Training Phase <span>*</span></label>
+                    <input type="text" class="input-control" readonly style="background: #f1f5f9; cursor: not-allowed; color: #1e293b; font-weight: 600;" value="P-4 (Advanced)">
+                    <input type="hidden" name="phase" value="P-4" id="phase_select">
+                </div>
+                <div class="form-group">
+                    <label>Training Mode <span>*</span></label>
+                    <select name="batch_mode" id="id_batch_mode" class="input-control" required>
+                        <option value="Offline">Offline (Classroom)</option>
+                        <option value="Online">Online (Live Class)</option>
+                    </select>
+                </div>
             </div>
 
             <div style="margin: 30px 0 20px;"><h3 style="font-size: 1rem; color: var(--primary); font-weight: 800; border-left: 4px solid var(--accent-glow); padding-left: 15px; text-transform: uppercase;">ADVANCED CONCEPTS REVIEW</h3></div>
 
             <div class="rating-card">
-                <h4>1. Able to understand core concepts and complex modules effectively. <span>*</span></h4>
+                <h4>1. How confident are you in applying tools and advanced concepts taught during the training?  <span>*</span></h4>
                 <div class="star-rating">
                     <input type="radio" id="q1-5" name="ques1_rating" value="5" required /><label for="q1-5"><i class="fa-solid fa-star"></i></label>
                     <input type="radio" id="q1-4" name="ques1_rating" value="4" /><label for="q1-4"><i class="fa-solid fa-star"></i></label>
@@ -253,9 +262,9 @@
                     <input type="radio" id="q1-1" name="ques1_rating" value="1" /><label for="q1-1"><i class="fa-solid fa-star"></i></label>
                 </div>
             </div>
-            
+
             <div class="rating-card">
-                <h4>2. The trainer maintains a comfortable pace while covering advanced topics. <span>*</span></h4>
+                <h4>2.  Do you feel confident enough to build or contribute to real-world projects after completing 80% of the course? <span>*</span></h4>
                 <div class="star-rating">
                     <input type="radio" id="q2-5" name="ques2_rating" value="5" required /><label for="q2-5"><i class="fa-solid fa-star"></i></label>
                     <input type="radio" id="q2-4" name="ques2_rating" value="4" /><label for="q2-4"><i class="fa-solid fa-star"></i></label>
@@ -266,7 +275,7 @@
             </div>
 
             <div class="rating-card">
-                <h4>3. Satisfied with the quality of practical assignments. <span>*</span></h4>
+                <h4>3.Are you satisfied with the hands-on practice, assignments, and real-world examples covered till now? <span>*</span></h4>
                 <div class="star-rating">
                     <input type="radio" id="q3-5" name="ques3_rating" value="5" required /><label for="q3-5"><i class="fa-solid fa-star"></i></label>
                     <input type="radio" id="q3-4" name="ques3_rating" value="4" /><label for="q3-4"><i class="fa-solid fa-star"></i></label>
@@ -277,7 +286,7 @@
             </div>
 
             <div class="rating-card">
-                <h4>4. Does the trainer provide support in resolving technical doubts? <span>*</span></h4>
+                <h4>4.  Was the AI Trainer Kit helpful in improving your practical understanding? <span>*</span></h4>
                 <div class="star-rating">
                     <input type="radio" id="q4-5" name="ques4_rating" value="5" required /><label for="q4-5"><i class="fa-solid fa-star"></i></label>
                     <input type="radio" id="q4-4" name="ques4_rating" value="4" /><label for="q4-4"><i class="fa-solid fa-star"></i></label>
@@ -291,6 +300,29 @@
                 <label>Advanced Concepts Feedback <span style="font-size:0.75rem; color:var(--text-muted); float:right;" id="wordcount">[Words: 0/200]</span></label>
                 <textarea name="review_description" id="id_suggestions" class="input-control" rows="4" placeholder="Mention any complex topics that require more sessions." oninput="validateWordCount(this)"></textarea>
             </div>
+            <div class="form-group">
+    <label>
+        Have you started attending placement drive?
+        <span>*</span>
+    </label>
+
+    <div style="display:flex; gap:20px; margin-top:10px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="radio"
+                   name="placement_drive_started"
+                   value="Yes"
+                   required>
+            Yes
+        </label>
+
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="radio"
+                   name="placement_drive_started"
+                   value="No">
+            No
+        </label>
+    </div>
+</div>
 
             <div style="display: flex; gap: 15px; margin-top: 20px;">
                 <button type="button" onclick="location.reload()" style="flex: 1; background: #f1f5f9; color: #475569; border: none; padding: 18px; border-radius: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer;">Clear <i class="fa-solid fa-rotate-left"></i></button>
@@ -315,17 +347,17 @@
         function updateBatches(autoSelectedBatchData = null) {
             const selectedTech = techSelect.value ? techSelect.value.toUpperCase() : "";
             batchSelect.innerHTML = '<option value="">Choose Batch...</option>';
-            
+
             if (selectedTech && allBatches[selectedTech]) {
                 allBatches[selectedTech].forEach(b => {
                     const opt = document.createElement('option');
                     opt.value = encodeURIComponent(JSON.stringify(b));
-                    opt.textContent = `${b.trainer} | ${b.timing} (${b.type})`;
+                    opt.textContent = `${b.batch_name} (${b.type}) | ${b.timing}`;
                     batchSelect.appendChild(opt);
-                    
-                    if (autoSelectedBatchData && 
-                        b.trainer === autoSelectedBatchData.trainer && 
-                        b.timing === autoSelectedBatchData.timing && 
+
+                    if (autoSelectedBatchData &&
+                        b.trainer === autoSelectedBatchData.trainer &&
+                        b.timing === autoSelectedBatchData.timing &&
                         b.type === autoSelectedBatchData.type) {
                         batchSelect.value = opt.value;
                     }
@@ -345,6 +377,7 @@
                     trainerInput.value = b.trainer;
                     batchTypeInput.value = b.type;
                     batchTimingInput.value = b.timing;
+                    if (document.getElementById('id_batch_name')) document.getElementById('id_batch_name').value = b.batch_name;
                     if (batchModeInput) batchModeInput.value = b.type.toLowerCase().includes('online') ? 'Online' : 'Offline';
                     document.getElementById('batch_info_display').innerText = `✅ Assigned: ${b.trainer} - ${b.timing}`;
                 } catch(e) { console.error(e); }
@@ -352,6 +385,7 @@
                 trainerInput.value = '';
                 batchTypeInput.value = '';
                 batchTimingInput.value = '';
+                if (document.getElementById('id_batch_name')) document.getElementById('id_batch_name').value = '';
                 document.getElementById('batch_info_display').innerText = '';
             }
         }
@@ -397,7 +431,7 @@
                             if (data.review) {
                                 document.getElementById('id_suggestions').value = data.review;
                             }
-                            
+
                             document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = true);
                             document.getElementById('id_suggestions').readOnly = true;
                             techSelect.disabled = true;
@@ -426,11 +460,36 @@
             document.getElementById('wordcount').textContent = `[Words: ${count}/200]`;
             if (count > 200) {
                 textarea.value = words.slice(0, 200).join(' ');
-                document.getElementById('wordcount').style.color = '#ef4444'; 
+                document.getElementById('wordcount').style.color = '#ef4444';
             } else {
                 document.getElementById('wordcount').style.color = 'inherit';
             }
         }
+        function toggleSuggestionsRequired() {
+            const ratings = document.querySelectorAll('input[type="radio"]:checked');
+            const suggestionsField = document.getElementById('id_suggestions');
+            let needsComment = false;
+
+            ratings.forEach(radio => {
+                if (parseInt(radio.value) < 5) {
+                    needsComment = true;
+                }
+            });
+
+            if (needsComment) {
+                suggestionsField.required = true;
+                suggestionsField.placeholder = "Please explain the reason for the lower rating (Required)*";
+                suggestionsField.style.borderColor = "#e11d48";
+            } else {
+                suggestionsField.required = false;
+                suggestionsField.placeholder = "Mention any complex topics that require more sessions.";
+                suggestionsField.style.borderColor = "var(--border)";
+            }
+        }
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', toggleSuggestionsRequired);
+        });
     </script>
 </body>
 </html>
